@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Indrajit Ghosh - Mathematician & Software Engineer{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-7 text-center text-lg-start">
+                <span class="hero-tagline fw-bold mb-3 d-inline-block">Postdoc @ IIT Kanpur</span>
+                <h1 class="hero-title text-gradient font-outfit mb-4">
+                    Logic Meets Code.<br>
+                    Solving Problems through Software.
+                </h1>
+                <p class="text-muted-custom fs-5 mb-5 pe-lg-5">
+                    Hi, I am <strong>Indrajit Ghosh</strong>. By day, I research mathematics. By passion, I design and build custom web-based applications, custom workflow automation systems, and database-driven solutions.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                    <a href="{{ url_for('main.portfolio') }}" class="btn btn-accent rounded-pill px-5 py-3">Explore Portfolio</a>
+                    <a href="{{ url_for('contact.contact_page') }}" class="btn btn-outline-custom rounded-pill px-5 py-3">Get in Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="profile-img-container">
+                    <div class="profile-img-glow"></div>
+                    <div class="profile-img-wrapper">
+                        <img src="{{ url_for('static', filename='img/profile.jpg') }}" alt="Indrajit Ghosh Profile Picture">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview Section -->
+<section class="py-5 bg-secondary-glow">
+    <div class="container py-4">
+        <div class="row mb-5 align-items-end">
+            <div class="col-lg-6">
+                <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">What I Offer</span>
+                <h2 class="font-outfit fw-bold mt-2 text-white">How I Can Help You</h2>
+            </div>
+            <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+                <a href="{{ url_for('main.services') }}" class="text-accent text-decoration-none fw-semibold">
+                    View All Services <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card-custom h-100">
+                    <div class="card-icon-wrapper">
+                        <i class="bi {{ service.icon_class }}"></i>
+                    </div>
+                    <h4 class="font-outfit fw-bold mb-3 text-white">{{ service.title }}</h4>
+                    <p class="text-muted-custom text-sm-custom mb-4">{{ service.description }}</p>
+                    <ul class="list-unstyled mb-0">
+                        {% for example in service.examples[:2] %}
+                        <li class="text-muted-custom text-sm-custom mb-2">
+                            <i class="bi bi-chevron-right text-accent small me-1"></i> {{ example }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row mb-5 align-items-end">
+            <div class="col-lg-6">
+                <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">My Work</span>
+                <h2 class="font-outfit fw-bold mt-2 text-white">Featured Projects</h2>
+            </div>
+            <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+                <a href="{{ url_for('main.portfolio') }}" class="text-accent text-decoration-none fw-semibold">
+                    View Entire Portfolio <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-4">
+                <div class="card-custom project-card h-100">
+                    <div>
+                        <div class="project-category">{{ project.category }}</div>
+                        <h4 class="font-outfit fw-bold mb-3 text-white">{{ project.name }}</h4>
+                        <p class="text-muted-custom text-sm-custom mb-4">{{ project.description }}</p>
+                        <div class="tech-stack-container mb-4">
+                            {% for tech in project.tech_stack %}
+                            <span class="tech-badge">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank" class="project-link-icon" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="project-link-icon" title="Source Code"><i class="bi bi-github"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call-to-action Section -->
+<section class="py-5 bg-secondary-glow my-5">
+    <div class="container">
+        <div class="card-custom border-0 p-5 text-center shadow-lg position-relative overflow-hidden" 
+             style="background: linear-gradient(135deg, rgba(122, 82, 244, 0.08) 0%, rgba(0, 229, 255, 0.04) 100%);">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-grid opacity-10"></div>
+            <div class="position-relative z-1 max-width-600 mx-auto py-3">
+                <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Let's Work Together</span>
+                <h2 class="font-outfit fw-bold text-white mt-3 mb-4 fs-1">Need a Custom Software Solution?</h2>
+                <p class="text-muted-custom fs-5 mb-5">
+                    Whether you are an individual wanting to automate office spreadsheets, an organization looking for database-driven internal portals, or a researcher needing visualization tools, I can translate your needs into clean, robust code.
+                </p>
+                <a href="{{ url_for('contact.contact_page') }}" class="btn btn-accent rounded-pill px-5 py-3 fs-6">Discuss Your Project</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

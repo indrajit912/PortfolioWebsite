@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Client Portal Login | Indrajit Ghosh{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row py-5">
+        <div class="col-lg-5 mx-auto">
+            <div class="card-custom p-4 p-md-5 shadow-lg">
+                <div class="text-center mb-5">
+                    <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Client Portal</span>
+                    <h2 class="font-outfit fw-bold text-white mt-2">Portal Access</h2>
+                    <p class="text-muted-custom small">Access your project tracker, quotation history, and message Indrajit</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('portal.login') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        <label for="email" class="form-label form-label-custom">Registered Email Address</label>
+                        {{ form.email(class="form-control form-control-custom", placeholder="Enter the email used during submission") }}
+                        {% if form.email.errors %}
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="form-text text-muted-custom small mt-2">
+                            A secure, passwordless login code (OTP) will be sent to this email. You must use the exact email address provided during project submission.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-5">
+                        {{ form.submit(class="btn btn-accent rounded-pill py-3 fw-bold fs-6") }}
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('main.index') }}" class="text-muted-custom small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to Homepage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

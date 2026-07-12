@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}About Me | Indrajit Ghosh{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Introduction</span>
+            <h1 class="font-outfit fw-bold text-white mt-2">About Indrajit Ghosh</h1>
+            <p class="text-muted-custom fs-5">Mathematician by academic training, software builder by choice.</p>
+            <hr class="w-25 mx-auto border-secondary opacity-50 my-4">
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="row g-5 align-items-stretch">
+        <!-- Biography & Rationale -->
+        <div class="col-lg-7">
+            <div class="card-custom h-100 p-4 p-md-5">
+                <h3 class="font-outfit fw-bold text-white mb-4">Academic & Coding Journey</h3>
+                <p class="text-muted-custom mb-4">
+                    I am currently an <strong>Institute Postdoctoral Fellow</strong> in the <strong>Department of Mathematics and Statistics</strong> at the <strong>Indian Institute of Technology (IIT) Kanpur</strong>. Prior to this position, I served as a <strong>Postdoctoral Researcher</strong> in the <strong>Department of Mathematics</strong> at the <strong>Indian Institute of Technology (IIT) Madras</strong>.
+                </p>
+                <p class="text-muted-custom mb-4">
+                    I earned my <strong>PhD in Mathematics</strong> from the <strong>Statistics and Mathematics Unit</strong> at the <strong>Indian Statistical Institute (ISI), Bangalore Centre</strong>.
+                </p>
+                <p class="text-muted-custom mb-4">
+                    In addition to my academic research, I have been deeply passionate about software development from an early age. Although my primary career is in mathematics, programming has always been one of my strongest interests. I find immense satisfaction in designing and building custom software solutions that address practical, real-world problems.
+                </p>
+                <p class="text-muted-custom mb-4">
+                    To me, <strong>mathematics and computer programming are two complementary expressions of the same core passion—logical reasoning, structural abstraction, creative expression, and elegant problem-solving.</strong> Whether framing a mathematical proof or architecting clean, reliable code, the goal remains the same: translating complex requirements into clear, logical systems.
+                </p>
+                
+                <h4 class="font-outfit fw-semibold text-white mt-5 mb-3">Why Math & Software?</h4>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex align-items-start">
+                            <div class="card-icon-wrapper p-0 m-0 me-3 flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-size: 1.1rem;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white font-outfit mb-1">Rigorous Correctness</h6>
+                                <p class="text-muted-custom text-sm-custom mb-0">In mathematics, a theorem is either correct or incorrect—there is no middle ground. I apply this same logical rigor to writing bug-free, structured code.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <div class="d-flex align-items-start">
+                            <div class="card-icon-wrapper p-0 m-0 me-3 flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-size: 1.1rem;">
+                                <i class="bi bi-diagram-3"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white font-outfit mb-1">Abstract Modeling</h6>
+                                <p class="text-muted-custom text-sm-custom mb-0">Mathematicians excel at abstracting complex problems. This skill translates directly to designing scalable database schemas and object-oriented application structures.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3">
+                    <a href="{{ author_homepage }}" target="_blank" class="btn btn-accent rounded-pill px-4 me-3">View Academic Homepage</a>
+                    <a href="{{ author_github }}" target="_blank" class="btn btn-outline-custom rounded-pill px-4">Visit GitHub Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic & Technical Timeline -->
+        <div class="col-lg-5">
+            <div class="card-custom h-100 p-4 p-md-5">
+                <h3 class="font-outfit fw-bold text-white mb-4">Academic Timeline</h3>
+                
+                <div class="timeline mt-4">
+                    <div class="timeline-item">
+                        <div class="timeline-date">March 2026 – Present</div>
+                        <h5 class="text-white mb-1 font-outfit">Institute Postdoctoral Fellow</h5>
+                        <p class="text-muted-custom text-sm-custom mb-1">IIT Kanpur</p>
+                        <p class="text-muted-custom text-sm-custom mb-0">
+                            Department of Mathematics and Statistics. Pursuing advanced research and collaborating on quantitative mathematical methodologies.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">November 2025 – January 2026</div>
+                        <h5 class="text-white mb-1 font-outfit">Postdoctoral Researcher</h5>
+                        <p class="text-muted-custom text-sm-custom mb-1">IIT Madras</p>
+                        <p class="text-muted-custom text-sm-custom mb-0">
+                            Department of Mathematics. Focused on academic computations and mathematical systems.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">October 2025</div>
+                        <h5 class="text-white mb-1 font-outfit">Awarded PhD in Mathematics</h5>
+                        <p class="text-muted-custom text-sm-custom mb-1">Indian Statistical Institute, Bangalore Centre</p>
+                        <p class="text-muted-custom text-sm-custom mb-0">
+                            Successfully defended doctoral dissertation in Mathematics. Built multiple software modules (e.g. Slotify) for resident services on campus.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">July 2019</div>
+                        <h5 class="text-white mb-1 font-outfit">Started PhD in Mathematics</h5>
+                        <p class="text-muted-custom text-sm-custom mb-1">Indian Statistical Institute, Bangalore Centre</p>
+                        <p class="text-muted-custom text-sm-custom mb-0">
+                            Initiated research coursework and academic tutoring duties.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">May 2018</div>
+                        <h5 class="text-white mb-1 font-outfit">Master's Degree in Pure Mathematics</h5>
+                        <p class="text-muted-custom text-sm-custom mb-1">University of Calcutta</p>
+                        <p class="text-muted-custom text-sm-custom mb-0">
+                            Completed comprehensive postgraduate curriculum in pure mathematical sciences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Philosophy Statement -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card-custom p-4 p-md-5 text-center" 
+                 style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0%, rgba(122, 82, 244, 0.05) 100%);">
+                <h3 class="font-outfit fw-bold text-white mb-3">My Coding Mission</h3>
+                <p class="text-muted-custom fs-5 max-width-800 mx-auto mb-0">
+                    "I aim to create code that is as clear, logical, and elegant as a mathematical proof. I build custom systems that automate boring tasks, store information securely, and make workflow management effortless for individuals and teams."
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

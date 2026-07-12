@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Track Project: {{ project.title }} | Client Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Navigation -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('portal.dashboard') }}" class="text-accent text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">{{ project.title }}</li>
+                </ol>
+            </nav>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mt-3">
+                <h1 class="font-outfit fw-bold text-white mb-0">{{ project.title }}</h1>
+                <span class="text-muted small">Tracking ID: <code class="text-accent">{{ project.id }}</code></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Project Split -->
+    <div class="row g-5">
+        
+        <!-- Left Column: Read-Only Parameters & History -->
+        <div class="col-lg-6">
+            
+            <!-- Project Parameters Card -->
+            <div class="card-custom p-4 mb-4">
+                <h4 class="font-outfit fw-bold text-white mb-4">Project Parameters</h4>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="small text-muted mb-1">Current Status</div>
+                        <div>
+                            {% if project.status.name == 'SUBMITTED' %}
+                                <span class="badge bg-info text-dark rounded-pill px-3 py-1.5 fs-6">Submitted</span>
+                            {% elif project.status.name == 'UNDER_REVIEW' %}
+                                <span class="badge bg-warning text-dark rounded-pill px-3 py-1.5 fs-6">Under Review</span>
+                            {% elif project.status.name == 'ACCEPTED' %}
+                                <span class="badge bg-purple rounded-pill px-3 py-1.5 fs-6 text-white" style="background-color: #6f42c1;">Accepted</span>
+                            {% elif project.status.name == 'IN_PROGRESS' %}
+                                <span class="badge bg-primary rounded-pill px-3 py-1.5 fs-6 text-white" style="background-color: var(--accent);">In Progress</span>
+                            {% elif project.status.name == 'WAITING_FOR_CUSTOMER' %}
+                                <span class="badge bg-warning rounded-pill px-3 py-1.5 fs-6 text-dark">Waiting for Response</span>
+                            {% elif project.status.name == 'COMPLETED' %}
+                                <span class="badge bg-success rounded-pill px-3 py-1.5 fs-6 text-white">Completed</span>
+                            {% elif project.status.name == 'REJECTED' %}
+                                <span class="badge bg-danger rounded-pill px-3 py-1.5 fs-6 text-white">Rejected</span>
+                            {% elif project.status.name == 'CANCELLED' %}
+                                <span class="badge bg-secondary rounded-pill px-3 py-1.5 fs-6 text-white">Cancelled</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-6">
+                        <div class="small text-muted mb-1">Quotation Amount</div>
+                        <div class="text-white fw-bold fs-5 text-accent">
+                            {% if project.quotation is not none %}
+                                ₹{{ "{:,.2f}".format(project.quotation) }}
+                            {% else %}
+                                <span class="text-muted fs-6 font-inter fw-normal">Awaiting Review</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4 border-top border-secondary border-opacity-25 pt-3">
+                    <div class="col-sm-6">
+                        <div class="small text-muted mb-1">Payment Status</div>
+                        <div>
+                            {% if project.payment_status == 'Paid' %}
+                                <span class="badge bg-success-glow border border-success text-success px-2 py-1 rounded small">Fully Paid</span>
+                            {% elif project.payment_status == 'Partial' %}
+                                <span class="badge bg-warning-glow border border-warning text-warning px-2 py-1 rounded small">Partial Paid</span>
+                            {% elif project.payment_status == 'Refunded' %}
+                                <span class="badge bg-secondary-glow border border-secondary text-white-50 px-2 py-1 rounded small">Refunded</span>
+                            {% else %}
+                                <span class="badge bg-danger-glow border border-danger text-danger px-2 py-1 rounded small">Unpaid</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="small text-muted mb-1">Submission Date</div>
+                        <div class="text-white fw-semibold small">{{ project.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+                    </div>
+                </div>
+
+                <div class="border-top border-secondary border-opacity-25 pt-3">
+                    <div class="small text-muted mb-2">Project Scope & Requirements</div>
+                    <div class="bg-tertiary p-3 rounded-4 border border-secondary border-opacity-10 text-muted-custom small" style="white-space: pre-wrap; font-family: monospace;">{{ project.description }}</div>
+                </div>
+            </div>
+            
+            <!-- Project Updates Timeline -->
+            <div class="card-custom p-4">
+                <h4 class="font-outfit fw-bold text-white mb-3">Project History & Timeline</h4>
+                {% if project.updates %}
+                    <div class="timeline mt-3" style="font-size: 0.85rem;">
+                        {% for update in project.updates %}
+                        <div class="timeline-item mb-3" style="padding-bottom: 5px;">
+                            <div class="timeline-date" style="font-size: 0.75rem;">{{ update.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+                            <h6 class="text-white font-outfit mb-1">{{ update.title }}</h6>
+                            <p class="text-muted-custom mb-0 small">{{ update.description }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted-custom small mb-0">No progress updates logged for this project yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Right Column: Project Chat System -->
+        <div class="col-lg-6">
+            <div class="card-custom p-4 d-flex flex-column h-100" style="min-height: 500px;">
+                <h4 class="font-outfit fw-bold text-white mb-3"><i class="bi bi-chat-dots-fill text-accent me-2"></i>Direct Chat with Indrajit</h4>
+                
+                <!-- Chat Window Scrollable Area -->
+                <div class="chat-container flex-grow-1 overflow-y-auto mb-4 p-3 rounded-4 bg-tertiary border border-secondary border-opacity-25" 
+                     style="height: 400px; max-height: 400px; display: flex; flex-direction: column; gap: 15px;">
+                    {% if project.messages %}
+                        {% for message in project.messages %}
+                            {% if message.sender_role == 'customer' %}
+                                <!-- Customer Message (Right alignment) -->
+                                <div class="customer-message ms-auto" style="max-width: 80%;">
+                                    <div class="small text-end text-muted-custom mb-1">{{ message.sender_name }} (You)</div>
+                                    <div class="p-3 rounded-4" style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.2) 0%, rgba(0, 229, 255, 0.1) 100%); border: 1px solid rgba(0, 229, 255, 0.25); color: #ffffff;">
+                                        <p class="mb-0 small" style="white-space: pre-wrap;">{{ message.content }}</p>
+                                    </div>
+                                    <div class="text-end text-muted-custom" style="font-size: 0.7rem; margin-top: 2px;">
+                                        {{ message.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- Admin Message (Left alignment) -->
+                                <div class="admin-message me-auto" style="max-width: 80%;">
+                                    <div class="small text-muted-custom mb-1">{{ message.sender_name }} (Developer)</div>
+                                    <div class="p-3 rounded-4" style="background-color: rgba(122, 82, 244, 0.12); border: 1px solid rgba(122, 82, 244, 0.2); color: #ffffff;">
+                                        <p class="mb-0 small" style="white-space: pre-wrap;">{{ message.content }}</p>
+                                    </div>
+                                    <div class="text-muted-custom" style="font-size: 0.7rem; margin-top: 2px;">
+                                        {{ message.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="my-auto text-center text-muted-custom">
+                            <i class="bi bi-chat-square-quote fs-1 mb-2 d-inline-block text-accent"></i>
+                            <p class="small mb-0">No messages in this chat thread yet. Send a message below to coordinate details.</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Chat Message Reply Input Form -->
+                <form method="POST" action="{{ url_for('portal.project_detail', project_id=project.id) }}" novalidate>
+                    {{ chat_form.hidden_tag() }}
+                    
+                    <div class="input-group">
+                        {{ chat_form.content(class="form-control form-control-custom", placeholder="Type your reply message here...", rows=2) }}
+                        {{ chat_form.submit(class="btn btn-accent px-4 py-2 fw-bold font-outfit") }}
+                    </div>
+                    {% if chat_form.content.errors %}
+                        {% for error in chat_form.content.errors %}
+                            <div class="invalid-feedback-custom mt-2">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Automatic scrolling to the bottom of the chat container
+    document.addEventListener("DOMContentLoaded", function() {
+        const chatContainer = document.querySelector(".chat-container");
+        if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}

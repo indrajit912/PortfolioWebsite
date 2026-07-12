@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio | Indrajit Ghosh Showcase{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Showcase</span>
+            <h1 class="font-outfit fw-bold text-white mt-2">Software Projects</h1>
+            <p class="text-muted-custom fs-5">A selected gallery of web applications, automation APIs, desktop systems, and tools I have built.</p>
+            <hr class="w-25 mx-auto border-secondary opacity-50 my-4">
+        </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card-custom project-card d-flex flex-column justify-content-between h-100">
+                <div>
+                    <!-- Decorative header strip on hover -->
+                    <div class="project-category">{{ project.category }}</div>
+                    <h3 class="font-outfit fw-bold text-white mb-3 fs-4">{{ project.name }}</h3>
+                    <p class="text-muted-custom text-sm-custom mb-4">{{ project.description }}</p>
+                    
+                    <div class="tech-stack-container mb-4">
+                        {% for tech in project.tech_stack %}
+                        <span class="tech-badge">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="project-links pt-3 border-top border-secondary border-opacity-25 d-flex gap-3">
+                    {% if project.live_url %}
+                    <a href="{{ project.live_url }}" target="_blank" class="btn btn-accent btn-sm rounded-pill px-4" title="Visit Live App">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Live Demo
+                    </a>
+                    {% endif %}
+                    
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-custom btn-sm rounded-pill px-4" title="Source Code">
+                        <i class="bi bi-github me-1"></i> GitHub
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Future projects announcement -->
+    <div class="row mt-5 pt-4">
+        <div class="col-12 text-center">
+            <p class="text-muted-custom small">
+                Looking for a custom application like the ones above? 
+                <a href="{{ url_for('contact.contact_page') }}" class="text-accent text-decoration-none fw-semibold ms-1">
+                    Get in touch to collaborate <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

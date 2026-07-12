@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Sign In | Indrajit Ghosh{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row py-5">
+        <div class="col-lg-5 mx-auto">
+            <div class="card-custom p-4 p-md-5 shadow-lg">
+                <div class="text-center mb-5">
+                    <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Admin Control</span>
+                    <h2 class="font-outfit fw-bold text-white mt-2">Sign In</h2>
+                    <p class="text-muted-custom small">Authenticate to manage project inquiries and client portals</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('admin.login') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        <label for="email" class="form-label form-label-custom">Email Address</label>
+                        {{ form.email(class="form-control form-control-custom", placeholder="e.g. indrajitghosh912@gmail.com") }}
+                        {% if form.email.errors %}
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label for="password" class="form-label form-label-custom mb-0">Password</label>
+                            <a href="{{ url_for('admin.recovery') }}" class="text-accent text-decoration-none small fw-semibold">Can't log in?</a>
+                        </div>
+                        {{ form.password(class="form-control form-control-custom", placeholder="Enter admin password") }}
+                        {% if form.password.errors %}
+                            {% for error in form.password.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid mt-5">
+                        {{ form.submit(class="btn btn-accent rounded-pill py-3 fw-bold fs-6") }}
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('main.index') }}" class="text-muted-custom small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to Homepage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

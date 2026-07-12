@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Project Submitted Successfully | Indrajit Ghosh{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row py-5">
+        <div class="col-lg-6 mx-auto">
+            <div class="card-custom p-5 shadow-lg text-center" 
+                 style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0%, rgba(122, 82, 244, 0.05) 100%);">
+                
+                <div class="card-icon-wrapper mx-auto mb-4" 
+                     style="width: 70px; height: 70px; font-size: 2.2rem; background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.2); color: var(--accent-secondary);">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                
+                <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Submission Successful</span>
+                <h1 class="font-outfit fw-bold text-white mt-2 mb-4">Project Inquiry Received!</h1>
+                
+                <!-- Submission Details Box -->
+                <div class="p-3 mb-4 rounded-4 bg-tertiary border border-secondary border-opacity-25 text-start">
+                    <div class="small text-muted mb-1"><i class="bi bi-tag-fill text-accent me-1"></i>Project Title</div>
+                    <div class="text-white fw-semibold mb-3 small">{{ title }}</div>
+                    
+                    <div class="small text-muted mb-1"><i class="bi bi-envelope-fill text-accent me-1"></i>Registered Email</div>
+                    <div class="text-white fw-semibold small">{{ email }}</div>
+                </div>
+
+                <!-- Client Portal Instructions -->
+                <div class="text-muted-custom small text-start mb-5 pe-md-3">
+                    <h6 class="text-white font-outfit mb-2"><i class="bi bi-compass text-accent me-2"></i>What happens next?</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-accent me-2"></i><strong>Verify Status:</strong> Your request has been stored in our secure SQLite database.</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-accent me-2"></i><strong>Passwordless Access:</strong> You can log in at any time using your email address and an email-based OTP.</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-accent me-2"></i><strong>Progress Tracking:</strong> Once logged in, you will be able to review milestone updates, view quotations, and download invoices.</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-accent me-2"></i><strong>Direct Communication:</strong> Use the dedicated chat module inside the portal to exchange messages and coordinate details with Indrajit.</li>
+                    </ul>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="{{ url_for('portal.login') }}" class="btn btn-accent rounded-pill px-5 py-3 fw-bold">Go to Project Portal</a>
+                    <a href="{{ url_for('main.index') }}" class="btn btn-outline-custom rounded-pill px-4 py-3">Return Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Recover Admin Password | Indrajit Ghosh{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row py-5">
+        <div class="col-lg-5 mx-auto">
+            <div class="card-custom p-4 p-md-5 shadow-lg">
+                <div class="text-center mb-5">
+                    <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Account Recovery</span>
+                    <h2 class="font-outfit fw-bold text-white mt-2">Can't Sign In?</h2>
+                    <p class="text-muted-custom small">Enter your administrator email below to receive a secure, one-time verification password (OTP).</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('admin.recovery') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-4">
+                        <label for="email" class="form-label form-label-custom">Administrator Email</label>
+                        {{ form.email(class="form-control form-control-custom", placeholder="e.g. indrajitghosh912@gmail.com") }}
+                        {% if form.email.errors %}
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid mt-5">
+                        {{ form.submit(class="btn btn-accent rounded-pill py-3 fw-bold fs-6") }}
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('admin.login') }}" class="text-muted-custom small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

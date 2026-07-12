@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Project: {{ project.title }} | Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Navigation -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}" class="text-accent text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">{{ project.title }}</li>
+                </ol>
+            </nav>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mt-3">
+                <h1 class="font-outfit fw-bold text-white mb-0">{{ project.title }}</h1>
+                <span class="text-muted small">ID: <code class="text-accent">{{ project.id }}</code></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Project Split -->
+    <div class="row g-5">
+        
+        <!-- Left Column: Manage Details & Audit Updates -->
+        <div class="col-lg-6">
+            
+            <!-- Customer Information Card -->
+            <div class="card-custom p-4 mb-4">
+                <h4 class="font-outfit fw-bold text-white mb-3">Client Contact Info</h4>
+                <div class="row">
+                    <div class="col-sm-6 mb-2">
+                        <div class="small text-muted mb-1">Client Name</div>
+                        <div class="text-white fw-semibold">{{ project.customer.name }}</div>
+                    </div>
+                    <div class="col-sm-6 mb-2">
+                        <div class="small text-muted mb-1">Email Address</div>
+                        <a href="mailto:{{ project.customer.email }}" class="text-accent text-decoration-none fw-semibold">{{ project.customer.email }}</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Control Panel Form -->
+            <div class="card-custom p-4 mb-4">
+                <h4 class="font-outfit fw-bold text-white mb-4">Project Parameters</h4>
+                
+                <form method="POST" action="{{ url_for('admin.project_detail', project_id=project.id) }}" novalidate>
+                    {{ manage_form.hidden_tag() }}
+                    <input type="hidden" name="manage_project" value="1">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label form-label-custom">Project Status</label>
+                            {{ manage_form.status(class="form-select form-control-custom") }}
+                            {% if manage_form.status.errors %}
+                                {% for error in manage_form.status.errors %}
+                                    <div class="invalid-feedback-custom">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="payment_status" class="form-label form-label-custom">Payment Status</label>
+                            {{ manage_form.payment_status(class="form-select form-control-custom") }}
+                            {% if manage_form.payment_status.errors %}
+                                {% for error in manage_form.payment_status.errors %}
+                                    <div class="invalid-feedback-custom">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quotation" class="form-label form-label-custom">Quotation Amount (INR)</label>
+                        {{ manage_form.quotation(class="form-control form-control-custom", placeholder="e.g. 5000") }}
+                        {% if manage_form.quotation.errors %}
+                            {% for error in manage_form.quotation.errors %}
+                                <div class="invalid-feedback-custom">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label form-label-custom">Client Project Description</label>
+                        {{ manage_form.description(class="form-control form-control-custom", rows=6) }}
+                        {% if manage_form.description.errors %}
+                            {% for error in manage_form.description.errors %}
+                                <div class="invalid-feedback-custom">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="internal_notes" class="form-label form-label-custom">Internal Notes (Admin Only)</label>
+                        {{ manage_form.internal_notes(class="form-control form-control-custom", rows=4, placeholder="Write internal review details, task timelines, and admin logs here...") }}
+                        {% if manage_form.internal_notes.errors %}
+                            {% for error in manage_form.internal_notes.errors %}
+                                <div class="invalid-feedback-custom">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        {{ manage_form.submit(class="btn btn-accent rounded-pill py-2.5 fw-bold") }}
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Project Updates Audit Logs -->
+            <div class="card-custom p-4">
+                <h4 class="font-outfit fw-bold text-white mb-3">Project History & Timeline</h4>
+                {% if project.updates %}
+                    <div class="timeline mt-3" style="font-size: 0.85rem;">
+                        {% for update in project.updates %}
+                        <div class="timeline-item mb-3" style="padding-bottom: 5px;">
+                            <div class="timeline-date" style="font-size: 0.75rem;">{{ update.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+                            <h6 class="text-white font-outfit mb-1">{{ update.title }}</h6>
+                            <p class="text-muted-custom mb-0 small">{{ update.description }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted-custom small mb-0">No progress updates logged for this project yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Right Column: Project Chat System -->
+        <div class="col-lg-6">
+            <div class="card-custom p-4 d-flex flex-column h-100" style="min-height: 500px;">
+                <h4 class="font-outfit fw-bold text-white mb-3"><i class="bi bi-chat-dots-fill text-accent me-2"></i>Project Conversation</h4>
+                
+                <!-- Chat Window Scrollable Area -->
+                <div class="chat-container flex-grow-1 overflow-y-auto mb-4 p-3 rounded-4 bg-tertiary border border-secondary border-opacity-25" 
+                     style="height: 400px; max-height: 400px; display: flex; flex-direction: column; gap: 15px;">
+                    {% if project.messages %}
+                        {% for message in project.messages %}
+                            {% if message.sender_role == 'admin' %}
+                                <!-- Admin Message -->
+                                <div class="admin-message ms-auto" style="max-width: 80%;">
+                                    <div class="small text-end text-muted-custom mb-1">{{ message.sender_name }} (You)</div>
+                                    <div class="p-3 rounded-4" style="background: linear-gradient(135deg, rgba(122, 82, 244, 0.25) 0%, rgba(122, 82, 244, 0.15) 100%); border: 1px solid rgba(122, 82, 244, 0.3); color: #ffffff;">
+                                        <p class="mb-0 small" style="white-space: pre-wrap;">{{ message.content }}</p>
+                                    </div>
+                                    <div class="text-end text-muted-custom" style="font-size: 0.7rem; margin-top: 2px;">
+                                        {{ message.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- Client Message -->
+                                <div class="client-message me-auto" style="max-width: 80%;">
+                                    <div class="small text-muted-custom mb-1">{{ message.sender_name }} (Client)</div>
+                                    <div class="p-3 rounded-4" style="background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07); color: #ffffff;">
+                                        <p class="mb-0 small" style="white-space: pre-wrap;">{{ message.content }}</p>
+                                    </div>
+                                    <div class="text-muted-custom" style="font-size: 0.7rem; margin-top: 2px;">
+                                        {{ message.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="my-auto text-center text-muted-custom">
+                            <i class="bi bi-chat-square-quote fs-1 mb-2 d-inline-block text-accent"></i>
+                            <p class="small mb-0">Conversation is empty. Send a message below to start the thread.</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Chat Message Reply Input Form -->
+                <form method="POST" action="{{ url_for('admin.send_message', project_id=project.id) }}" novalidate>
+                    {{ chat_form.hidden_tag() }}
+                    
+                    <div class="input-group">
+                        {{ chat_form.content(class="form-control form-control-custom", placeholder="Type your reply message here...", rows=2) }}
+                        {{ chat_form.submit(class="btn btn-accent px-4 py-2 fw-bold font-outfit") }}
+                    </div>
+                    {% if chat_form.content.errors %}
+                        {% for error in chat_form.content.errors %}
+                            <div class="invalid-feedback-custom mt-2">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Automatic scrolling to the bottom of the chat container
+    document.addEventListener("DOMContentLoaded", function() {
+        const chatContainer = document.querySelector(".chat-container");
+        if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}

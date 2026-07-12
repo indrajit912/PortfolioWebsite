@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard | Indrajit Ghosh Project Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div>
+                <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Welcome, {{ current_user.name }}</span>
+                <h1 class="font-outfit fw-bold text-white mt-1">My Projects Portal</h1>
+            </div>
+            <div class="mt-3 mt-md-0">
+                <a href="{{ url_for('portal.logout') }}" class="btn btn-outline-custom rounded-pill btn-sm px-4 text-danger"><i class="bi bi-box-arrow-right me-1"></i> Sign Out</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions banner -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card-custom p-4 text-start" 
+                 style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.04) 0%, rgba(122, 82, 244, 0.04) 100%); border-color: rgba(255, 255, 255, 0.05);">
+                <h5 class="text-white font-outfit mb-2"><i class="bi bi-info-circle text-accent me-2"></i>How to track your project</h5>
+                <p class="text-muted-custom small mb-0 pe-md-5">
+                    Below are the software projects linked to your email address (<strong>{{ current_user.email }}</strong>). You can select <b>Track & Chat</b> to review real-time milestones, view quotation details, and discuss requirements directly with Indrajit.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project List Grid -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card-custom p-0 overflow-hidden border border-secondary border-opacity-25">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead class="table-dark-header border-bottom border-secondary border-opacity-50">
+                            <tr>
+                                <th class="py-3 px-4 font-outfit text-white">Project Title</th>
+                                <th class="py-3 font-outfit text-white">Current Status</th>
+                                <th class="py-3 font-outfit text-white text-center">Quotation Cost</th>
+                                <th class="py-3 font-outfit text-white text-center">Payment Status</th>
+                                <th class="py-3 font-outfit text-white text-end px-4">Submission Date</th>
+                                <th class="py-3 text-end px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if projects %}
+                                {% for project in projects %}
+                                <tr>
+                                    <td class="py-3 px-4 fw-semibold text-white">
+                                        {{ project.title }}
+                                    </td>
+                                    <td class="py-3">
+                                        {% if project.status.name == 'SUBMITTED' %}
+                                            <span class="badge bg-info text-dark rounded-pill px-3 py-2 fs-6">Submitted</span>
+                                        {% elif project.status.name == 'UNDER_REVIEW' %}
+                                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fs-6">Under Review</span>
+                                        {% elif project.status.name == 'ACCEPTED' %}
+                                            <span class="badge bg-purple rounded-pill px-3 py-2 fs-6 text-white" style="background-color: #6f42c1;">Accepted</span>
+                                        {% elif project.status.name == 'IN_PROGRESS' %}
+                                            <span class="badge bg-primary rounded-pill px-3 py-2 fs-6 text-white" style="background-color: var(--accent);">In Progress</span>
+                                        {% elif project.status.name == 'WAITING_FOR_CUSTOMER' %}
+                                            <span class="badge bg-warning rounded-pill px-3 py-2 fs-6 text-dark">Waiting for Response</span>
+                                        {% elif project.status.name == 'COMPLETED' %}
+                                            <span class="badge bg-success rounded-pill px-3 py-2 fs-6 text-white">Completed</span>
+                                        {% elif project.status.name == 'REJECTED' %}
+                                            <span class="badge bg-danger rounded-pill px-3 py-2 fs-6 text-white">Rejected</span>
+                                        {% elif project.status.name == 'CANCELLED' %}
+                                            <span class="badge bg-secondary rounded-pill px-3 py-2 fs-6 text-white">Cancelled</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 text-center fw-semibold text-accent">
+                                        {% if project.quotation is not none %}
+                                            ₹{{ "{:,.2f}".format(project.quotation) }}
+                                        {% else %}
+                                            <span class="text-muted small">Awaiting quotation</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 text-center">
+                                        {% if project.payment_status == 'Paid' %}
+                                            <span class="badge bg-success-glow border border-success text-success px-2 py-1 rounded small">Fully Paid</span>
+                                        {% elif project.payment_status == 'Partial' %}
+                                            <span class="badge bg-warning-glow border border-warning text-warning px-2 py-1 rounded small">Partial Paid</span>
+                                        {% elif project.payment_status == 'Refunded' %}
+                                            <span class="badge bg-secondary-glow border border-secondary text-white-50 px-2 py-1 rounded small">Refunded</span>
+                                        {% else %}
+                                            <span class="badge bg-danger-glow border border-danger text-danger px-2 py-1 rounded small">Unpaid</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 text-end text-muted-custom small px-4">
+                                        {{ project.created_at.strftime('%Y-%m-%d') }}
+                                    </td>
+                                    <td class="py-3 text-end px-4">
+                                        <a href="{{ url_for('portal.project_detail', project_id=project.id) }}" class="btn btn-accent btn-sm rounded-pill px-3 py-1.5 fw-semibold"><i class="bi bi-chat-dots-fill me-1"></i> Track & Chat</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="py-5 text-center text-muted-custom">
+                                        <i class="bi bi-folder-x fs-1 mb-3 d-inline-block text-accent"></i>
+                                        <h5>No projects found</h5>
+                                        <p class="small mb-0">It seems there are no active project inquiries associated with this email address.</p>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Indrajit Ghosh Project Consultation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <span class="text-accent font-outfit fw-bold text-uppercase tracking-wider text-sm-custom">Get In Touch</span>
+            <h1 class="font-outfit fw-bold text-white mt-2">Let's Discuss Your Project</h1>
+            <p class="text-muted-custom fs-5">Have a workflow to automate or a website to build? Reach out using the form or find my contact links below.</p>
+            <hr class="w-25 mx-auto border-secondary opacity-50 my-4">
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Contact Information Details -->
+        <div class="col-lg-5">
+            <div class="contact-info-card d-flex flex-column justify-content-between h-100">
+                <div>
+                    <h3 class="font-outfit fw-bold text-white mb-4">Contact Details</h3>
+                    <p class="text-muted-custom mb-5">
+                        If you'd like to collaborate on research, commission a custom automation tool, or request a database application, use the details below or send a message directly.
+                    </p>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white font-outfit mb-0">Name & Designation</h6>
+                            <p class="text-muted-custom small mb-0">{{ author_name }} | Postdoc Researcher</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white font-outfit mb-0">Affiliation</h6>
+                            <p class="text-muted-custom small mb-0">{{ author_affiliation }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white font-outfit mb-0">Direct Email</h6>
+                            <p class="text-muted-custom small mb-0">
+                                <a href="mailto:{{ author_email }}" class="text-accent text-decoration-none">{{ author_email }}</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-top border-secondary border-opacity-25 pt-4">
+                    <h6 class="text-white font-outfit mb-3">Online Presence</h6>
+                    <div class="d-flex gap-3">
+                        <a href="{{ author_github }}" target="_blank" class="btn btn-outline-custom rounded-pill btn-sm px-4">
+                            <i class="bi bi-github me-1"></i> GitHub
+                        </a>
+                        <a href="{{ author_homepage }}" target="_blank" class="btn btn-outline-custom rounded-pill btn-sm px-4">
+                            <i class="bi bi-globe me-1"></i> Homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="col-lg-7">
+            <div class="contact-info-card p-4 p-md-5">
+                <h3 class="font-outfit fw-bold text-white mb-4">Send a Message</h3>
+                
+                <form method="POST" action="{{ url_for('contact.contact_page') }}" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row g-3">
+                        <!-- Name Field -->
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label form-label-custom">Your Name</label>
+                            {{ form.name(class="form-control form-control-custom", placeholder="e.g. Jane Doe") }}
+                            {% if form.name.errors %}
+                                {% for error in form.name.errors %}
+                                    <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label form-label-custom">Email Address</label>
+                            {{ form.email(class="form-control form-control-custom", placeholder="e.g. jane@example.com") }}
+                            {% if form.email.errors %}
+                                {% for error in form.email.errors %}
+                                    <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Subject Field -->
+                    <div class="mb-3">
+                        <label for="subject" class="form-label form-label-custom">Subject</label>
+                        {{ form.subject(class="form-control form-control-custom", placeholder="How can I help you?") }}
+                        {% if form.subject.errors %}
+                            {% for error in form.subject.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Message Field -->
+                    <div class="mb-4">
+                        <label for="message" class="form-label form-label-custom">Message Details</label>
+                        {{ form.message(class="form-control form-control-custom", rows=5, placeholder="Detail your project requirements, scope, and timeline...") }}
+                        {% if form.message.errors %}
+                            {% for error in form.message.errors %}
+                                <div class="invalid-feedback-custom"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Math Challenge Field -->
+                    <div class="mb-4 p-3 rounded-4 bg-tertiary border border-secondary border-opacity-25">
+                        <label for="captcha" class="form-label form-label-custom d-flex align-items-center flex-wrap">
+                            Math Challenge: <strong class="text-accent ms-2 font-outfit fs-5">{{ captcha_question }} = ?</strong>
+                        </label>
+                        {{ form.captcha(class="form-control form-control-custom mt-2", placeholder="Solve the equation to verify humanity") }}
+                        {% if form.captcha.errors %}
+                            {% for error in form.captcha.errors %}
+                                <div class="invalid-feedback-custom mt-2"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="form-text text-muted-custom small mt-2">Solving mathematical challenges protects our inbox from automated spam.</div>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-accent rounded-pill py-3 fw-bold fs-6") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
