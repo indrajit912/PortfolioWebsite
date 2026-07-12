@@ -247,7 +247,7 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--bg-secondary);
     border: 1px solid var(--card-border);
     border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
     transition: var(--transition-smooth);
     height: auto; /* Defaults to auto for stacked vertical columns; use .h-100 where stretching is required */
     position: relative;
@@ -255,6 +255,12 @@ h1, h2, h3, h4, h5, h6 {
     overflow-wrap: break-word; /* Ensure run-on text wraps instead of breaking cards */
     word-break: break-word;     /* Split long strings/links if they exceed bounds */
     z-index: 1;
+}
+
+@media (min-width: 576px) {
+    .card-custom {
+        padding: 30px;
+    }
 }
 
 .card-custom::before {
@@ -341,7 +347,8 @@ h1, h2, h3, h4, h5, h6 {
 .project-links {
     margin-top: 20px;
     display: flex;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .project-link-icon {
@@ -418,8 +425,14 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--bg-secondary);
     border: 1px solid var(--card-border);
     border-radius: 20px;
-    padding: 35px;
+    padding: 20px;
     height: 100%;
+}
+
+@media (min-width: 576px) {
+    .contact-info-card {
+        padding: 35px;
+    }
 }
 
 .contact-info-item {
@@ -529,7 +542,28 @@ label.form-label-custom {
     .profile-img-container {
         width: 260px;
         height: 260px;
+        max-width: 100%;
         margin-top: 40px;
+    }
+    
+    /* Styled mobile navbar collapse container */
+    .navbar-collapse {
+        background-color: rgba(10, 12, 16, 0.98);
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 15px;
+        max-height: 75vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.75rem 0;
+    }
+    
+    .navbar-nav .nav-link::after {
+        display: none; /* Disable hover underline effect on mobile for better usability */
     }
 }
 
@@ -540,5 +574,6 @@ label.form-label-custom {
     .profile-img-container {
         width: 220px;
         height: 220px;
+        max-width: 100%;
     }
 }
