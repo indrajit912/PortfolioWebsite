@@ -56,9 +56,15 @@ def create_app(config_name=None):
             'current_year': 2026
         }
         
-    # Auto-create tables and seed initial Admin in application context
+    # Register custom CLI commands
+    @app.cli.command("seed-db")
+    def seed_db_command():
+        """Seeds the database with default Admin."""
+        seed_admin_user(app)
+        print("Database seeding completed.")
+
+    # Seed initial Admin in application context if tables exist
     with app.app_context():
-        db.create_all()
         seed_admin_user(app)
         
     return app
@@ -85,11 +91,19 @@ def register_user_loader():
 def seed_admin_user(app):
     """Creates the default administrator account if it does not already exist."""
     from app.models import Admin
-    from sqlalchemy.exc import OperationalError
+    from sqlalchemy import inspect
+    from sqlalchemy.exc import OperationalError, ProgrammingError
+    
     admin_email = app.config.get('ADMIN_EMAIL')
     initial_password = app.config.get('ADMIN_INITIAL_PASSWORD')
     
     try:
+        # Check if the database and the 'admin' table exist before querying
+        inspector = inspect(db.engine)
+        if not inspector.has_table('admin'):
+            app.logger.info("Admin table does not exist. Skipping database seeding.")
+            return
+            
         # Check if any Admin exists or if the default admin email is registered
         admin_exists = Admin.query.filter_by(email=admin_email).first()
         if not admin_exists:
@@ -101,9 +115,11 @@ def seed_admin_user(app):
             db.session.add(admin)
             db.session.commit()
             app.logger.info(f"Database seeded with default Admin: {admin_email}")
-    except (OperationalError, Exception) as e:
+    except (OperationalError, ProgrammingError) as e:
         # Catch errors if tables are not created yet (e.g. during migrations)
-        app.logger.warning("Database seeding skipped (tables may not exist yet).")
+        app.logger.warning("Database seeding skipped (tables may not exist yet or database is not initialized).")
+    except Exception as e:
+        app.logger.error(f"Unexpected error during database seeding: {e}")
 
 def register_error_handlers(app):
     """Registers standard HTTP error handlers to render user-friendly pages."""
